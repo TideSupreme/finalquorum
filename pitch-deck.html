@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>FinalQuorum pitch deck</title>
+<style>
+  :root{--brand:#78350f;--accent:#14b8a6;--black:#12100d;--cream:#fffaf0;--line:#eadfca;--grey:#71685d;--green:#047857;--red:#b91c1c;}
+  *{box-sizing:border-box}body{margin:0;background:#20140b;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--black)}
+  .slide{width:1280px;height:720px;margin:0 auto 24px;padding:54px 64px;background:radial-gradient(circle at top left,rgba(20,184,166,.18),transparent 34%),linear-gradient(135deg,#fffaf0,#f3e7d2);position:relative;overflow:hidden;display:grid;align-content:center;gap:22px}
+  h1{font-size:64px;line-height:.93;letter-spacing:-.06em;margin:0;max-width:920px}h2{font-size:38px;line-height:1.05;letter-spacing:-.04em;margin:0}p{font-size:22px;line-height:1.42;color:var(--grey);max-width:820px;margin:0}.eyebrow{color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.16em;font-weight:900}.logo{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:900}.mark{width:56px;height:56px;border-radius:18px;background:linear-gradient(135deg,var(--brand),var(--accent));color:white;display:grid;place-items:center}.card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 45px rgba(54,37,18,.12);padding:26px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.chip{display:inline-flex;padding:8px 12px;border-radius:999px;background:#f5ead7;color:var(--brand);font-weight:900;font-size:14px}.good{background:#dcfce7;color:var(--green)}.bad{background:#fee2e2;color:var(--red)}.screen{background:#fffdf7;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 22px 60px rgba(18,16,13,.18)}.field{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:white;margin-top:8px;color:#3b2b1d}.button{display:inline-block;border-radius:14px;padding:14px 18px;background:linear-gradient(135deg,var(--brand),#451a03);color:white;font-weight:900;margin-top:14px}.rail{height:10px;background:linear-gradient(90deg,var(--brand),var(--accent));border-radius:999px}.mini{font-size:16px;color:var(--grey)}
+</style>
+</head>
+<body>
+<section class="slide">
+  <div class="logo"><div class="mark">FQ</div>FinalQuorum</div>
+  <div class="eyebrow">co-control the dead without trusting the living</div>
+  <h1>A body should never move because one living person had the right password.</h1>
+  <p>TideCloak turns last wishes, family quorum, county permit, facility boundary, and time window into the release authority itself.</p>
+</section>
+<section class="slide">
+  <div class="eyebrow">the break</div><h2>Today, remains are governed by paperwork and institutional custody.</h2>
+  <div class="grid"><div class="card"><span class="chip bad">Risk</span><h2>One admin</h2><p>Can approve cremation, transfer, or routing because a system trusts the role.</p></div><div class="card"><span class="chip bad">Risk</span><h2>One folder</h2><p>Consent and permit boundaries live as readable documents, not executable controls.</p></div><div class="card"><span class="chip bad">Risk</span><h2>One mistake</h2><p>A mixup or corrupt broker can outrun the family’s knowledge.</p></div></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">the product</div><h2>FinalQuorum makes every disposition a gated release.</h2>
+  <div class="grid"><div class="card"><h2>1. Rule</h2><p>Seal donor instructions, exact facility, county permit, and expiry.</p></div><div class="card"><h2>2. Quorum</h2><p>Collect family, registrar, and facility approvals without granting custody.</p></div><div class="card"><h2>3. Gate</h2><p>Submit the release request and get permitted or denied with reasons.</p></div></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">why tidecloak</div><h2>There is no master key to steal, sell, or override.</h2>
+  <div class="two"><div class="card"><p><b>Tide login</b> proves a real operator is present.</p><div class="rail"></div><p><b>Server token verification</b> rejects unsigned release JSON.</p><div class="rail"></div><p><b>doEncrypt / doDecrypt</b> stores private instructions and approvals as ciphertext.</p></div><div class="card"><p><b>Forseti production path:</b> the rule becomes policy inside the token: this action, this facility, this quorum, this permit, this window — then it expires.</p></div></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">real screen: /01-rule</div><h2>Create disposition rule</h2>
+  <div class="screen"><div class="chip good">Tide session active</div><h2 style="margin-top:12px">Turn instructions into executable custody conditions.</h2><div class="grid"><div><b>Decedent name</b><div class="field">Eleanor Reed</div></div><div><b>Authorized disposition</b><div class="field">Cremation</div></div><div><b>Exact facility</b><div class="field">North Star Memorial Crematory</div></div></div><div class="grid" style="margin-top:14px"><div><b>Approvals</b><div class="field">Maya Reed + Jonas Reed</div></div><div><b>Permit</b><div class="field">Denver County CR-8841 approved</div></div><div><b>Expiry</b><div class="field">2026-06-15 17:00 MDT</div></div></div><span class="button">Create disposition rule</span></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">real screen: /03-release</div><h2>The gate explains every pass or fail.</h2>
+  <div class="screen"><span class="chip good">RELEASE PERMITTED</span><h2 style="margin-top:12px">All exact conditions matched; one-time release authority is live.</h2><div class="grid"><div class="card"><span class="chip good">pass</span><p class="mini">Tide operator token verified server-side</p></div><div class="card"><span class="chip good">pass</span><p class="mini">Destination facility matches boundary</p></div><div class="card"><span class="chip good">pass</span><p class="mini">Family/county quorum present</p></div></div></div>
+</section>
+<section class="slide">
+  <div class="eyebrow">why it stands</div><h2>FinalQuorum changes custody from trust to conditions.</h2>
+  <p>Families and counties stop asking whether a funeral home, lab, courier, or broker behaved. They can see whether the release was cryptographically possible under the deceased’s exact rule. If anything changes, authority dies before the body moves.</p>
+</section>
+</body>
+</html>

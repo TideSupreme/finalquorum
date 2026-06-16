@@ -1,0 +1,1 @@
+Critical: T-10 release authorization is performed client-side in React/localStorage instead of by a server-side Forseti/policy-gated decision path.

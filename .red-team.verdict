@@ -1,0 +1,1 @@
+Mixed/demo-grade: TideCloak integration is present, but production posture is blocked by client-side release authorization, missing API DPoP proof enforcement, plaintext localStorage, and incomplete CSP/SRI.
